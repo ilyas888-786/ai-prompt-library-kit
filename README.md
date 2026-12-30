@@ -2,7 +2,7 @@
 
 A free prompt library for creators and businesses worldwide — search, filter, copy, favorite and add your own prompts.
 
-> Created by **Muhammad Ilyas** · [ZKS Hajj](https://zkshajj.com) · [ZKS ERP portal](https://zkshajj.com/portal/) · [Wexara](https://wexara.io) · [Wexara Leads](https://leads.wexara.io)
+> **Created by Muhammad Ilyas** · [ZKS Hajj](https://zkshajj.com) · [ZKS ERP portal](https://zkshajj.com/portal/) · [Wexara](https://wexara.io) · [Wexara Leads](https://leads.wexara.io)
 
 ## Features
 
@@ -10,6 +10,7 @@ A free prompt library for creators and businesses worldwide — search, filter, 
 - Live search and category filter
 - One-click copy
 - Favorites and your own prompts saved in your browser
+- Prompt variable filler — paste any prompt with [placeholders] and fill them in one click
 - No server, no sign-up, no installation — open `index.html` and it works, even offline.
 - Mobile friendly. Your data stays in your own browser.
 
@@ -35,4 +36,4 @@ MIT — free to use, copy and modify. See [LICENSE](LICENSE).
 
 ---
 
-Created by **Muhammad Ilyas** · [ZKS Hajj](https://zkshajj.com) · [ZKS ERP portal](https://zkshajj.com/portal/) · [Wexara](https://wexara.io) · [Wexara Leads](https://leads.wexara.io)
+**Created by Muhammad Ilyas** · [ZKS Hajj](https://zkshajj.com) · [ZKS ERP portal](https://zkshajj.com/portal/) · [Wexara](https://wexara.io) · [Wexara Leads](https://leads.wexara.io)

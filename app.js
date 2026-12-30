@@ -34,3 +34,12 @@ function copyP(b){navigator.clipboard.writeText(decodeURIComponent(b.dataset.p))
 function toggleFav(t){favs=favs.includes(t)?favs.filter(x=>x!==t):favs.concat(t);localStorage.setItem('apl-favs',JSON.stringify(favs));render();}
 function addPrompt(){const t=document.getElementById('nt').value.trim(),c=document.getElementById('nc').value.trim()||'Mine',p=document.getElementById('np').value.trim();if(!t||!p)return alert('Title and prompt are required.');custom.push([c,t,p]);localStorage.setItem('apl-custom',JSON.stringify(custom));cats();render();}
 ['q','cat','favOnly'].forEach(id=>document.getElementById(id).addEventListener('input',render));cats();render();
+/* v0.2.0 Prompt variable filler */
+(function(){var m=document.querySelector('main');if(!m)return;var c=document.createElement('div');c.className='card';
+c.innerHTML='<h3>Prompt variable filler</h3><p>Paste any prompt that contains [placeholders] — fields appear automatically.</p><label>Your prompt template</label><textarea id="v2tpl" rows="4" placeholder="Write a [tone] email about [topic] for [audience]"></textarea><div id="v2fields"></div><button id="v2fill">Build finished prompt</button><button class="ghost" id="v2copy">Copy result</button><div class="item" id="v2out">Your finished prompt will appear here.</div>';
+m.appendChild(c);var tpl=c.querySelector('#v2tpl'),fields=c.querySelector('#v2fields'),out=c.querySelector('#v2out');
+function vars(){var seen=[],re=/\[([^\]]+)\]/g,x;while((x=re.exec(tpl.value))){if(seen.indexOf(x[1])<0)seen.push(x[1]);}return seen;}
+tpl.addEventListener('input',function(){fields.innerHTML=vars().map(function(v){return '<label>'+v.replace(/</g,'&lt;')+'</label><input data-var="'+v.replace(/"/g,'&quot;')+'" placeholder="Value for '+v.replace(/"/g,'&quot;')+'">';}).join('');});
+c.querySelector('#v2fill').onclick=function(){var vals={};fields.querySelectorAll('input').forEach(function(i){vals[i.getAttribute('data-var')]=i.value;});
+out.textContent=tpl.value.replace(/\[([^\]]+)\]/g,function(s,v){return vals[v]||s;})||'Paste a template first.';};
+c.querySelector('#v2copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(out.textContent);};})();
